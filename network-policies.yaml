@@ -1,0 +1,61 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: politica-db
+  namespace: default
+spec:
+  podSelector:
+    matchLabels:
+      app: tienda
+      component: bd
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app: tienda
+              component: back-end
+      ports:
+        - protocol: TCP
+          port: 5432
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: politica-backend
+  namespace: default
+spec:
+  podSelector:
+    matchLabels:
+      app: tienda
+      component: back-end
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app: tienda
+              component: front-end
+      ports:
+        - protocol: TCP
+          port: 8080
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: politica-frontend
+  namespace: default
+spec:
+  podSelector:
+    matchLabels:
+      app: tienda
+      component: front-end
+  policyTypes:
+    - Ingress
+  ingress:
+    - from: []
+      ports:
+        - protocol: TCP
+          port: 80
